@@ -127,6 +127,12 @@ section[id] { scroll-margin-top: 4.5rem; }
 .theme-btn:hover { border-color: var(--accent); }
 @media (max-width: 760px) { .nav a.nl { display: none; } .nav { gap: 0.75rem; } }
 
+[hidden] { display: none !important; }
+.lang-btn { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 3px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; cursor: pointer; font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; }
+.lang-btn:hover { border-color: var(--accent); }
+.lang-btn span { display: grid; place-items: center; min-width: 30px; height: 32px; border-radius: 999px; }
+.lang-btn span.on { background: var(--accent); color: var(--accent-ink); }
+html[lang="fr"] .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.3rem); }
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.4rem;
@@ -329,6 +335,7 @@ section[id] { scroll-margin-top: 4.5rem; }
       <a class="nl" href="#path">Path</a>
       <a class="nl" href="#skills">Skills</a>
       <a class="nav-cta" href="#contact">Contact</a>
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to French"><span data-l="en" class="on">EN</span><span data-l="fr">FR</span></button>
       <button class="theme-btn" id="theme" type="button" aria-label="Switch between light and dark theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
       </button>
@@ -348,7 +355,7 @@ section[id] { scroll-margin-top: 4.5rem; }
           <a class="btn primary" href="#work">See what I built</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
-        <p class="now"><span class="dot" aria-hidden="true"></span><span class="label">In progress: road anomaly detection with deep learning, and sentiment and influence analysis on social graphs</span></p>
+        <p class="now"><span class="label">Latest projects: a full CI/CD pipeline, road anomaly detection and sentiment analysis on social graphs</span></p>
       </div>
       <figure class="portrait">
         <div class="arch-back" aria-hidden="true"></div>
@@ -414,7 +421,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   </section>
 
   <section class="wrap sect" id="work">
-    <div class="sect-head"><h2>Selected work</h2><p class="label">8 projects · newest first</p></div>
+    <div class="sect-head"><h2>Selected work</h2><p class="label">8 projects</p></div>
     <p class="chips-label label">Pick a tool to see where I used it</p>
     <div class="chips" id="chips" role="group" aria-label="Filter projects by tool">
       <button class="chip" type="button" data-key="python" aria-pressed="false">Python</button>
@@ -448,13 +455,13 @@ section[id] { scroll-margin-top: 4.5rem; }
         <ul class="tags"><li data-tool="jenkins">Jenkins</li><li data-tool="docker">Docker</li><li data-tool="kubernetes">Kubernetes</li><li data-tool="sonarqube">SonarQube</li><li data-tool="prometheus">Prometheus</li><li data-tool="grafana">Grafana</li><li data-tool="angular">Angular</li><li data-tool="springboot">Spring Boot</li><li data-tool="mysql">MySQL</li></ul>
       </article>
       <article class="card" data-tools="python deeplearning cnn segmentation transfer">
-        <div class="card-top"><p class="label">Applied AI · Nov 2026</p><span class="pill">In progress</span></div>
+        <div class="card-top"><p class="label">Applied AI · Oct to Nov 2026</p></div>
         <h3>Road anomaly detection</h3>
         <p class="body">Detecting unexpected objects on the road and comparing CNN models, segmentation, transfer learning and autoencoders on task-specific metrics.</p>
         <ul class="tags"><li data-tool="python">Python</li><li data-tool="deeplearning">Deep Learning</li><li data-tool="cnn">CNN</li><li data-tool="segmentation">Semantic segmentation</li><li data-tool="transfer">Transfer learning</li></ul>
       </article>
       <article class="card" data-tools="python pytorch transformers pyg networkx faiss">
-        <div class="card-top"><p class="label">NLP and graphs</p><span class="pill">In progress</span></div>
+        <div class="card-top"><p class="label">NLP and graphs · Oct to Nov 2026</p></div>
         <h3>Sentiment and influence on social networks</h3>
         <p class="body">Sentiment classification of 1.6M tweets (Sentiment140) with a fine-tuned DistilBERT or BERTweet against a TF-IDF baseline. A user graph finds influencers (PageRank) and communities (Louvain), with a GNN or Graph Transformer and a mini Graph-RAG Q&amp;A.</p>
         <ul class="tags"><li data-tool="python">Python</li><li data-tool="pytorch">PyTorch</li><li data-tool="transformers">Transformers</li><li data-tool="pyg">PyTorch Geometric</li><li data-tool="networkx">NetworkX</li><li data-tool="faiss">FAISS</li></ul>
@@ -574,7 +581,8 @@ section[id] { scroll-margin-top: 4.5rem; }
       <h2 style="margin-top:0.7rem">Let's talk about your data, your platform or your PFE.</h2>
       <p class="lead">I am looking for a final-year internship in Data, Business Intelligence and Information Systems, or in software development, starting from January 2027. E-mail is the quickest way to reach me.</p>
       <div class="cta">
-        <a class="btn solid" href="data:application/pdf;base64,JVBERi0xLjQKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjE+PgplbmRvYmoKCjIgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhLUJvbGQvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjI+PgplbmRvYmoKCjMgMCBvYmoKPDwvVHlwZS9Bbm5vdC9TdWJ0eXBlL0xpbmsvQTw8L1R5cGUvQWN0aW9uL1MvVVJJL1VSSShodHRwczovL3d3dy5saW5rZWRpbi5jb20vaW4vbmlkaGFsLXRhYm91aS02YWJiOTExYTUvKT4+L0JvcmRlclswIDAgMF0vUmVjdFs4MS4xNDY1OSA3NDEuNjE4IDIzMC4xNTY1IDc1MS41NzhdPj4KZW5kb2JqCgo0IDAgb2JqCjw8L1R5cGUvQW5ub3QvU3VidHlwZS9MaW5rL0E8PC9UeXBlL0FjdGlvbi9TL1VSSS9VUkkoaHR0cHM6Ly9naXRodWIuY29tL25pZGhhbHRhYm91aSk+Pi9Cb3JkZXJbMCAwIDBdL1JlY3RbMjY5LjY4MTEgNzQxLjYxOCAzNTcuMzM3NCA3NTEuNTc4XT4+CmVuZG9iagoKNSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EtT2JsaXF1ZS9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GMz4+CmVuZG9iagoKNiAwIG9iago8PC9UeXBlL1BhZ2UvQW5ub3RzWzMgMCBSIDQgMCBSXS9Db250ZW50c1sxMCAwIFIgMTEgMCBSIDEzIDAgUiAxNSAwIFJdL01lZGlhQm94WzAgMCA1OTUuMjc1NiA4NDEuODg5OF0vUGFyZW50IDkgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMiAyIDAgUi9GMSAxIDAgUi9GMyA1IDAgUi9oZWJvIDEyIDAgUi9oZWx2IDE0IDAgUj4+Pj4vUm90YXRlIDAvVHJhbnM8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" download="CV_Nidhal_Taboui.pdf">Download my CV (French)</a>
+        <a class="btn solid" id="cv-en" href="data:application/pdf;base64,JVBERi0xLjQKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjE+PgplbmRvYmoKCjIgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhLUJvbGQvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjI+PgplbmRvYmoKCjMgMCBvYmoKPDwvVHlwZS9Bbm5vdC9TdWJ0eXBlL0xpbmsvQTw8L1R5cGUvQWN0aW9uL1MvVVJJL1VSSShodHRwczovL3d3dy5saW5rZWRpbi5jb20vaW4vbmlkaGFsLXRhYm91aS02YWJiOTExYTUvKT4+L0JvcmRlclswIDAgMF0vUmVjdFs4MS4xNDY1OSA3NDEuNjE4IDIzMC4xNTY1IDc1MS41NzhdPj4KZW5kb2JqCgo0IDAgb2JqCjw8L1R5cGUvQW5ub3QvU3VidHlwZS9MaW5rL0E8PC9UeXBlL0FjdGlvbi9TL1VSSS9VUkkoaHR0cHM6Ly9naXRodWIuY29tL25pZGhhbHRhYm91aSk+Pi9Cb3JkZXJbMCAwIDBdL1JlY3RbMjY5LjY4MTEgNzQxLjYxOCAzNTcuMzM3NCA3NTEuNTc4XT4+CmVuZG9iagoKNSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EtT2JsaXF1ZS9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GMz4+CmVuZG9iagoKNiAwIG9iago8PC9UeXBlL1BhZ2UvQW5ub3RzWzMgMCBSIDQgMCBSXS9Db250ZW50c1sxMCAwIFIgMTEgMCBSIDEzIDAgUiAxNSAwIFJdL01lZGlhQm94WzAgMCA1OTUuMjc1NiA4NDEuODg5OF0vUGFyZW50IDkgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMiAyIDAgUi9GMSAxIDAgUi9GMyA1IDAgUi9oZWJvIDEyIDAgUi9oZWx2IDE0IDAgUj4+Pj4vUm90YXRlIDAvVHJhbnM8PD4+Pj4KZW5kb2JqCgo3IDAgb2JqCjw8L1R5cGUvQ2F0YWxvZy9QYWdlTW9kZS9Vc2VOb25lL1BhZ2VzIDkgMCBSPj4KZW5kb2JqCgo4IDAgb2JqCjw8L0F1dGhvcihOaWRoYWwgVGFib3VpKS9DcmVhdGlvbkRhdGUoRDoyMDI2MTEwODExNDQxOSswMScwMCcpL0NyZWF0b3IoXCh1bnNwZWNpZmllZFwpKS9LZXl3b3JkcygpL01vZERhdGUoRDoyMDI2MTEwODExNDQxOSswMScwMCcpL1Byb2R1Y2VyKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKS9TdWJqZWN0KFwodW5zcGVjaWZpZWRcKSkvVGl0bGUoQ1YgXDIwNSBOaWRoYWwgVGFib3VpIFwoRU5cKSkvVHJhcHBlZC9GYWxzZT4+CmVuZG9iagoKOSAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s2IDAgUl0+PgplbmRvYmoKCjEwIDAgb2JqCjw8L0xlbmd0aCA0MDgxL0ZpbHRlci9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nK1bbXPaSBL+K/Npz7kCjIReIEltFQbskMUYG7Kbq8qXQQygtZBYvdjhan/8PT0jBBaShW+dVGyQZnpm+vXp7slf7C+msSb+aszQG22z2eowu203WnabORv5psnCFbuaXV7rTG+y2RIPWmzWZxfjYf9Ld8Rm3au7b8MPsz/ZYMbuQfC+kKjVKiHaaZiKqmbQJxAe+CvXFyJ0/RWL4mQh/Ji5PusFm20Si5BNHVf4jmA/LgYPk/rV8McH9jebCvFIEzhbuj736jvBQ8zCeD9au1sMnlwPMBKE+jzmNXaVRFglimjnTVbXdLn2EDM8z13JBX5hQ38ZhBseu4HPprsoFpuIBdhBsIyfeShYXzwJL9husMVajgX0LztqOV8MrWEX8EVj7UYr5UvKlpHrP4rF0GcfGS114cnvrt9wgs2l61/67mKNg8d8HiRu3eLzeUfTuCnHgkE3bvwlme8nr9x4nczlVDVPTasUo2429EIxas29HPV0v5OHu+vhaFBNstUwjkk+3OD1V9Zos2f5fcPMJpTENtr44rFpOSmrrRfujpipp6qryb2d6JI41bkaU+rFoq1wXO65/1V6wGM2mE4ehjPolBmvGWnajw819gyWQv3m3HlchUHiL0jXXH+RRHGI6Ux4wsEnhz4eVmuwYaqBnYbdoT9ygwsRuSsfAxf1OKjjF1tAa9nW3QqP1JaUfzaqSV1mf0AV10ESiRqU01kLLCi3WmML7DzCp3qUbLdBGINKtJ4HPFxEsAUesWdou/o9Z3y79bA9mkn0u/4q8XhYy7bXljubbiWTroIAHLr2ePT44wMOwfiGeUEgbRA2U2qHB/vDFByrxMIwrMjIIBsexrTGV+4nPNzR5mb/Zhd6U7cbVapmWWahsRVp76D/rdedDe/G1URbjc476a+pN7TC/WX6qzUs2t5nw7SEZVsd/DQt09blJ1tvGga+2/iOp3qTnuJZy1paC7tpYw80Vm+aLauFd0SjReM6FkbpeN9SFO2W3cITfKYZloO/HayWjdfbhmnqZlNfGLrR0Tu/zv48srLPetN2MN00W2bTxADTUE+wrIltGDo21dJb9M9Qi+OpTsvSErbx66knPeWV0SwJKHleXVxx2IQXhP+KoEqrUAjSruHBMAcHwzwKPR8Kz9SWjGgrNkoGtcCijm0o5oLlSwvnMYltLYwT+O7gH4mqZWmW5AKNtgwSALFZzYBAif4c86xSbjVTUXGbRGEeuPhrlZLCybbf4LcH0ylUH9F98H0yeBgOxr1KP27peqP5TnbQbL4MCQWy1RrG64aQKi+eiLcqeLE6C0sjUUNcYi9I/BYk/MMbjIM48aeTWcrSEIZmtvROSoeE59idTHhWuj0Nz+0jYVtyG63DmTMXTDEp8BLpM8nXxmvBpnxNgYE9c/jQZ06xLQ4Fj6XX3Hrcj6sEaLabhToCRmQ8l9Hzs7080rc9HfMMOnnpXTyIvxI3FLTJCOGAe7vIpdhzM7ydDimohhTMEidOZNAJlkwz2eCnIzyEFw9hUAbdyS5eU2BGOOFsxj0Kl4iOWbRkS0FAicDhJIhiuIDp/UiGoVxsywIpeQjOHARCgoMqOkXwIhtOQZ8tuRMzICbsoAY0vHBxAAqzCKqVQci0tDKQ8jY2l9M5YfMkeIY+QG0O4R/n6He/EwhwwiCKmMlwdk6Pg61Q8AFnE74IV7sai7xksQK8UIr1VwI0FOMxSU/GZRLVJvDdOJByApqI3JgQOtRTOFDJKA8juB9sIG4glBjeF6vRViC3TGY8iYMUF0gh+22/mrdG52UsLg8KhAC5v2PDzUaEJDs2zEBKoes3Del0O9KFmKmLd6SbR3TVybJ10bG4pZXYeRpnC9y6WeW+TQS7ImBw0JlG6xyVKSeTZ0/f5Ss/IGMkocAK9/4GJrh0f4pF3RfxcxA+whYSLya9+dmfIhuEvUJDvvan32psLOKpwyHZT7AnILe9JYGGL56ZBLLVMtXbJaHrZNPXEnH+hxDnJAz+hF5hW4fo/+NDcUy3SFAQaiZQXTl3etKRkEqzlhiDmL2fgc/6KYoxFggEnfOjMsXDd3EF5XROXMEUyc2OJEBB4yglyQtoOrga12fjGnN4GLpiwYKEsvCF2MK7wuK93ceXcyjGwGNspauZc3xzyDtmLgJekvDWXKpRzhksoG0hEgjSNWTlK0/UpQ9In1crCUDo2ci+2+v2B7fDHgPQ+TrozabVxJvvhfANu3Mmwr94CPiCdVMv2d97SXLbQmzZCErug1NlOr2UqGi5R0NSO4FFbSsHMF4/uEmn+uf6+QqdE/08nBRKmPjiJ5LvmNRvTvaM3NCXmhsSd0hdHPLjoRupCb0xNDYSK1K4NAVGLuxHS+ikl7JM4QREFyT+wQIvNvjpRYzqQaucYsZIb+sy/1+6DtsIMpaowT68QGYXM+Gs/cALVq6IPqZoBKn5sZxqamtTIAg/Bqnpiz3O9nvcD69USaNdUoc50aMplnGlAabptpfIikd3j7Zkqk0FDvLX5NLJmY9HE/YLuwn5dn3iN6madOevgnP2qRU770yDdJjWORpUTmd/Xl1r6LkDOx6PIpJc5tXAlFsWPwshI1Y2UjOagB9pAWcJz1OPoXqLVC5BCIhAhgcH5npXg4fZJf0gKgRaVpz8ICHP6/qwfw3fF0kE8ymnS4CVIVsRR0GLViWIdRkKtR1QigPmkmt1lzsIJZVTSBud8JV44P5jipGg85sEYMuVdaBRkDxhCxRlo+zo2xCI1zmgp5vx+FJKc18wOT6aAs4b13eVxOsP3Rt2L+uEv8if3TNVfrKbUQGqdsy4KHvMbkSgTKi2V7XvNXbdHU6rXXDTLvQgRZURlXornEYZ2QIJNyEuJNq2DtzVNJsI85SxWfQE2E25R5XFafJ9B6MVKJBptr5/Tym9Dqoa5hkyuzvMoprKksoAZfUQTunisf8tRA2VXrnVsctKxm8Bg6+QybuQwaEKuYfnH4/yrFzVUSlcd0u4i3XdcOkFz8gcIG36VITroSGnCUplzG/Z7QpQfF50eoXOSXRKa6JMs9klO6qE5uunHxGgAGLIFchYsybDTN3QjwvjUJfd8EccfBsGMp2lNGpBhssp5GW8YBGYKSQUz/mUvZk/CZU9Y5EorS5XmKwSX+1gulliXGO3O/krL8IXksLrtD58zIdKmVnWmWD+s9ECqFvip6GqmrZlLGHFrSL7VPUTgjoSymtUnNOXstTWPCoJkeUuyQPQO2Nhd8yWqRmOrL2Qf3BUkW5fyym04oL0zfp/8VXLsN8F/79C50SDKe/1gLFYb3jZ6zNnjdDxkZpDNfZV+I8uYfhb/iQg6mng8/A+mVMef69SfnYDzSQt7QfOowyK7gaxiW2TuedGa8Jp/v7dl2SexiskDV6wk3HpBPr/BvohckkZym4Rgh7xgGKZEwAeQY/Dfd9FeosNkk23jrQDi6p1yHDkKumydMAgEtXuQ7PfBZq8QucEmhwdFjjQXcJnykJMxh9CiOGT6wjgxcBfuqtbvqVnDmACbO/3y8nvvZSpx+UWWQQLKbiuRQIBIoov4Q/kuK4nwhirgWNhvgZDr2gDv98eSf/InKmz86oXySYp5tfY4YRH+lMr2lyxA6nt8Yn0QZUybFpnw4IlsnmYf1qEoWaILiv0WloTtlUklsVdqgQvVC/iTc7h1RCvv3wux2uyKWDI5UA+bYQsLU4YxjayZC7duuq6VLkVvW0VVsHe6laK6bB6A3gIqfRzoYOR+Euy1KZquGpugGlt6adb5zO+g9Nbhaxv8QJKVJGjFhJV0am8r+YvrKUq61BJR1Ej/tqWquDbtkSAcyBBB59sQnSyoaPJhk5LNmgcSYf2p7AeoUjANUuXTRzsmBCfom8RBpTNhV+lpc2ej80tdFfrOMrSz40M8lyC9EpvpVvFlzLeLNNCOiRT22rTHYgyqcLMZKtEZLg6J1vZZaR2iqY0V/FexmPZB5E9SYW7VSHtRH72C/kpzhtzyXld2hX2KJtmNvVSlEQO65s5y8mv/6rGdOTulM7INTDLkDKVp7Jki+/Q+ymS7sKNth7fndEB0E3rZafsFa+1kErV3gMdg+qTlHyIvenkjy3dTVuNshV06si+6uHI9H2ezlR9yNbrXm0pSYt8JfsE8FTWseH4Cht7b9bicjongAepqOunzSPus+83CDNI12XRR0XO9W4rwi0POUIUAESwRQ6dgo4aE0/cS6SlqrTGcZKQOzsVWr/1PqXgRixUy0heiDjOBOS0EtSOt2s3QhDfUTHifuQStjoz1Y4c99GN67KoVdufKr2QgYgqiVUqom6eW40cPBF6u5UwQgK57uGIxRXIfCg0C7PdapXRzArHd1a2+wqZk9aHiB7jYHsiREg3FKrYzT15HYfSO0iu9/CtT3XyWKxIlKQZChVvMnZVAyn+xK+/p6lXldy0TllL5LTaPf1tOBpV1le0jv1ezXutXXxF7I0CKyNTpJsPk4/5CuW0O6ErTFfdCWzCBUympOXWpV5nsIxZf+fzDXLlGrtbBEEldyyzYb2D2yqjU3Cv4eJ2xH5h3eHJwUrs/lB5E34UhNcyYUeaFEequl1jG+9nLDP+XF16PJrUVNmPjQV824sy8M14DMbl3FdWI4TSewn1+yQhqjyyCF8I+5+0d6mVT3VLbCFtp6vLXpW8N4qD5Zt5X0KniPd98XS3jcB/mSOfiCBNeqgum1bDsuyJktFDelzL5aRvSo9yTD9O49IMvZJ1iJLvYYklZIpuWg3BNLpXccKzQ9korRvK+4uSVbkbjLL0pK54/EgvLtwnItzR2LvRbHJ5NyKj/nZb7SY1633MtoROoeqkYQGCnAWBR0p0C8kGi+iEJWmVja6iUNIvxRr4q6B/VVP1GHVjF7rlhlwV6CD/rDrzMJjOWHcyxEpf/5hhNF2ZQVK9ggrmdAfgwgmTDdSP+3Pqx9eUZlcxUAYFu2P+Yw6WEiqxvuy651GuRFXVE61KwRBFT3aZBVH6jRO72xgPZ0B36kuNfZndguO96bSk+LCHT6rymbfAF3XQkesnP6sY2EY4Ljn3aaQedcc337o3A2yuN3iYDa+Hve5sMGXdcZ8Nx7MBCbwykNvthv1yxX9wDY/S/9fFf5YDKaVT4EFGHHKBjzs1l27I564Dn+BzqneTEg/8FVUd2ZUOyYXCd9THGxHCUFhXr7xaYgP+vsMBS+kUHJAcRI9vtqwHf656k7L0OQ6eGow6TT8+nB49iqhBGwvlLFXnNv6Uf76/vIoXw+yLvCCYmhQ1E7M5lS03KhS8A3NK6RQw54tYiJDnWXPnxKWsSYci/bqmK/f7DsuX3jXVkPf/xyP38kq+PEzN2HPEUaLR78rWd0UXqsTE39qOK6NTwCZ5U41qxyfskHpw6ASR+8x48OK/tvzNrtyVGh4fJSJ4fshL1LUgP3hSjPub7Y0zu0rxgjn3/wOuReTkCmVuZHN0cmVhbQplbmRvYmoKCjExIDAgb2JqCjw8L0xlbmd0aCA4OC9GaWx0ZXIvRmxhdGVEZWNvZGU+PgpzdHJlYW0KeNp9yysOgEAMRVHfVbwVNG3n09Zi0LAHAnZm/wIInlxzzKVBxQprRsK7cXZtUAu2IlofsYTWwDzoIsXbvuLDPLHQRjSoGrwZ10h3WAskm4jo33YDv+kYCQplbmRzdHJlYW0KZW5kb2JqCgoxMiAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EtQm9sZC9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjEzIDAgb2JqCjw8L0xlbmd0aCAxMTAvRmlsdGVyL0ZsYXRlRGVjb2RlPj4Kc3RyZWFtCnja4yrkcgrhMlQwAEJDBWMjYz0zSwtLBXMzUz0LC0sLhZBcLv2M1KR8BUs9U4WQNLA6A4UgdyijKF0h2sbM0NzMzNDM0iwZSBoBSVMjAyAvBQhNzUyALENzEyAr2dzSLjbEi8s1hCuQCwAIVxpcCmVuZHN0cmVhbQplbmRvYmoKCjE0IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjE1IDAgb2JqCjw8L0xlbmd0aCAxNDYvRmlsdGVyL0ZsYXRlRGVjb2RlPj4Kc3RyZWFtCnjaRYs9CkJBDIT7nCIneGaT3dldEAtBBDtlO7Hx/WihhRae3zwVJDCZGb6hB60bBRa/wFG7kjgn6yTXwu1Oi+t4e3HpjNv0gYQP2595Xvi4TDEnjKjZtFf5J1QElezdnBFRENDn6KqYnKqWoiBj8Kai1xGGCcN3o2dTCwYVc85VLZn6D7NbndqONo329Aax9CpdCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCAxNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNDIgMDAwMDAgbiAKMDAwMDAwMDEzOSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA0MjIgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwNjg3IDAwMDAwIG4gCjAwMDAwMDA5MTQgMDAwMDAgbiAKMDAwMDAwMDk3NyAwMDAwMCBuIAowMDAwMDAxMjUxIDAwMDAwIG4gCjAwMDAwMDEzMDMgMDAwMDAgbiAKMDAwMDAwNTQ1NSAwMDAwMCBuIAowMDAwMDA1NjEyIDAwMDAwIG4gCjAwMDAwMDU3MDcgMDAwMDAgbiAKMDAwMDAwNTg4NyAwMDAwMCBuIAowMDAwMDA1OTc3IDAwMDAwIG4gCgp0cmFpbGVyCjw8L1NpemUgMTYvSW5mbyA4IDAgUi9Sb290IDcgMCBSL0lEWzxGOTFEMzZGNjgxODczRkM4NTI0RTI4MDg5NDIxNDIzQj48MTQwQkZBQ0I4RjA0N0JCQ0RFOUUzM0EyODFFQ0I2NTU+XT4+CnN0YXJ0eHJlZgo2MTkzCiUlRU9GCg==" download="CV_Nidhal_Taboui_EN.pdf">Download my CV (English)</a>
+        <a class="btn solid" id="cv-fr" href="data:application/pdf;base64,JVBERi0xLjQKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjE+PgplbmRvYmoKCjIgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhLUJvbGQvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjI+PgplbmRvYmoKCjMgMCBvYmoKPDwvVHlwZS9Bbm5vdC9TdWJ0eXBlL0xpbmsvQTw8L1R5cGUvQWN0aW9uL1MvVVJJL1VSSShodHRwczovL3d3dy5saW5rZWRpbi5jb20vaW4vbmlkaGFsLXRhYm91aS02YWJiOTExYTUvKT4+L0JvcmRlclswIDAgMF0vUmVjdFs4MS4xNDY1OSA3NDEuNjE4IDIzMC4xNTY1IDc1MS41NzhdPj4KZW5kb2JqCgo0IDAgb2JqCjw8L1R5cGUvQW5ub3QvU3VidHlwZS9MaW5rL0E8PC9UeXBlL0FjdGlvbi9TL1VSSS9VUkkoaHR0cHM6Ly9naXRodWIuY29tL25pZGhhbHRhYm91aSk+Pi9Cb3JkZXJbMCAwIDBdL1JlY3RbMjY5LjY4MTEgNzQxLjYxOCAzNTcuMzM3NCA3NTEuNTc4XT4+CmVuZG9iagoKNSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2EtT2JsaXF1ZS9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GMz4+CmVuZG9iagoKNiAwIG9iago8PC9UeXBlL1BhZ2UvQW5ub3RzWzMgMCBSIDQgMCBSXS9Db250ZW50c1sxMCAwIFIgMTEgMCBSIDEzIDAgUiAxNSAwIFJdL01lZGlhQm94WzAgMCA1OTUuMjc1NiA4NDEuODg5OF0vUGFyZW50IDkgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMiAyIDAgUi9GMSAxIDAgUi9GMyA1IDAgUi9oZWJvIDEyIDAgUi9oZWx2IDE0IDAgUj4+Pj4vUm90YXRlIDAvVHJhbnM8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" download="CV_Nidhal_Taboui_FR.pdf" hidden>Télécharger mon CV (français)</a>
       </div>
       <ul class="c-list">
         <li><span class="label">E-mail</span><span class="val" id="v-mail"><a href="mailto:nidhaltaboui5@gmail.com">nidhaltaboui5@gmail.com</a></span><button class="act" type="button" data-copy="nidhaltaboui5@gmail.com" data-target="v-mail">Copy</button></li>
@@ -595,109 +603,210 @@ section[id] { scroll-margin-top: 4.5rem; }
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
+  var lang = 'en', wi = 0, cur = 0, active = null, timer = null;
 
-  /* Theme toggle */
-  var themeBtn = document.getElementById('theme');
-  themeBtn.addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('nt-theme', next); } catch (e) {}
-  });
+  /* French translations of the static text, keyed by the exact English text */
+  var FR = {
+    'Case study': 'Étude de cas',
+    'Work': 'Projets',
+    'Path': 'Parcours',
+    'Skills': 'Compétences',
+    'Open to a PFE, from January 2027': 'Ouvert à un PFE, dès janvier 2027',
+    'I build': 'Je construis',
+    'that hold up.': 'qui tiennent la route.',
+    'Nidhal Taboui, ERP-BI engineering student at ESPRIT': 'Nidhal Taboui, élève ingénieur ERP-BI à ESPRIT',
+    'From messy spreadsheets to warehouses, dashboards, CI/CD chains and applied AI. I am looking for a final-year internship in Data, Business Intelligence and Information Systems, or in software development.': 'Des tableurs désordonnés aux entrepôts de données, tableaux de bord, chaînes CI/CD et IA appliquée. Je recherche un stage de fin d’études en Data, Business Intelligence et Systèmes d’information, ou en développement logiciel.',
+    'See what I built': 'Voir mes réalisations',
+    'Get in touch': 'Me contacter',
+    'Latest projects: a full CI/CD pipeline, road anomaly detection and sentiment analysis on social graphs': 'Derniers projets : une chaîne CI/CD complète, la détection d’anomalies routières et l’analyse de sentiment sur des graphes sociaux',
+    'projects built': 'projets réalisés',
+    'industry placements': 'expériences pro',
+    'certificates': 'certificats',
+    'About': 'À propos',
+    'Tunis, Tunisia': 'Tunis, Tunisie',
+    'I am a fifth-year Computer Science engineering student, specializing in ERP-BI at ESPRIT, and I come from industrial electrical engineering.': 'Je suis élève ingénieur en Informatique en cinquième année, spécialité ERP-BI à ESPRIT, et je viens de la formation en électricité industrielle.',
+    'I design data chains from end to end: ETL, data warehouses, orchestration and decision-support dashboards. I also build web applications with Angular, Spring Boot and Flask, and I ship them through CI/CD pipelines.': 'Je conçois des chaînes de données de bout en bout : ETL, entrepôts de données, orchestration et tableaux de bord d’aide à la décision. Je développe aussi des applications web avec Angular, Spring Boot et Flask, et je les livre via des pipelines CI/CD.',
+    'Data and BI': 'Data et BI',
+    'ETL, warehouses, orchestration, Power BI dashboards.': 'ETL, entrepôts de données, orchestration, tableaux de bord Power BI.',
+    'Software and DevOps': 'Logiciel et DevOps',
+    'Applied AI': 'IA appliquée',
+    'Deep learning, NLP, graphs and anomaly detection.': 'Deep learning, NLP, graphes et détection d’anomalies.',
+    'Case study · National Sanitation Office (ONAS), July to August 2026': 'Étude de cas · Office National de l’Assainissement (ONAS), juillet à août 2026',
+    'From 15 Excel files to a daily automated dashboard': 'De 15 fichiers Excel à un tableau de bord automatisé chaque jour',
+    'A BI solution for the Sahline wastewater treatment plant. Pick a stage to see how it works, or replay the run.': 'Une solution de BI pour la station d’épuration de Sahline. Choisissez une étape pour voir son fonctionnement, ou rejouez le déroulé.',
+    'Pipeline run, summary of the stages': 'Exécution du pipeline, résumé des étapes',
+    'Replay the run': 'Rejouer le déroulé',
+    'Selected work': 'Projets sélectionnés',
+    '8 projects': '8 projets',
+    'Pick a tool to see where I used it': 'Choisissez un outil pour voir où je l’ai utilisé',
+    'Data and BI · Jul to Aug 2026': 'Data et BI · juil. à août 2026',
+    'BI solution for the Sahline wastewater treatment plant': 'Solution de BI pour la station d’épuration de Sahline',
+    'Requirements analysis with GIMSI, then 15 Excel files restructured with Python and loaded by Talend ETL into a PostgreSQL constellation warehouse (5 fact tables, 3 dimensions). Power BI dashboards with DAX cover 5 domains: operations, energy, sludge, water quality and equipment. A monitoring site adds forecasts and anomaly detection, and n8n automates the pipeline. Built during my internship at ONAS.': 'Analyse des besoins avec GIMSI, puis 15 fichiers Excel restructurés avec Python et chargés par un ETL Talend dans un entrepôt PostgreSQL en constellation (5 tables de faits, 3 dimensions). Les tableaux de bord Power BI avec DAX couvrent 5 domaines : exploitation, énergie, boues, qualité de l’eau et équipements. Un site de supervision ajoute des prévisions et la détection d’anomalies, et n8n automatise le pipeline. Réalisé pendant mon stage à l’ONAS.',
+    'DevOps · Sep to Nov 2026': 'DevOps · sept. à nov. 2026',
+    'CI/CD pipeline for an Angular and Spring Boot app': 'Pipeline CI/CD pour une application Angular et Spring Boot',
+    'A full chain: Git, Jenkins, Maven, SonarQube with a Quality Gate, a multi-stage Docker image published to Docker Hub, and deployment to Kubernetes (Minikube). Kubernetes manifests, plus monitoring with Prometheus, Grafana and Alertmanager alerts.': 'Une chaîne complète : Git, Jenkins, Maven, SonarQube avec Quality Gate, image Docker multi-stage publiée sur Docker Hub, et déploiement sur Kubernetes (Minikube). Manifests Kubernetes, et supervision avec Prometheus, Grafana et alertes Alertmanager.',
+    'Applied AI · Oct to Nov 2026': 'IA appliquée · oct. à nov. 2026',
+    'Road anomaly detection': 'Détection d’anomalies routières',
+    'Detecting unexpected objects on the road and comparing CNN models, segmentation, transfer learning and autoencoders on task-specific metrics.': 'Détection d’objets inattendus sur la route et comparaison de modèles CNN, de segmentation, de transfer learning et d’autoencodeurs selon des métriques propres à la tâche.',
+    'Semantic segmentation': 'Segmentation sémantique',
+    'NLP and graphs · Oct to Nov 2026': 'NLP et graphes · oct. à nov. 2026',
+    'Sentiment and influence on social networks': 'Sentiment et influence dans les réseaux sociaux',
+    'Sentiment classification of 1.6M tweets (Sentiment140) with a fine-tuned DistilBERT or BERTweet against a TF-IDF baseline. A user graph finds influencers (PageRank) and communities (Louvain), with a GNN or Graph Transformer and a mini Graph-RAG Q&A.': 'Classification du sentiment de 1,6 M de tweets (Sentiment140) avec un DistilBERT ou BERTweet fine-tuné face à une baseline TF-IDF. Un graphe d’utilisateurs identifie les influenceurs (PageRank) et les communautés (Louvain), avec un GNN ou un Graph Transformer et un mini Q&R en Graph-RAG.',
+    'Data and web · Jan to May 2026': 'Data et web · janv. à mai 2026',
+    'Data Scout, a decision-support platform': 'Data Scout, une plateforme décisionnelle',
+    'An end-to-end pipeline with Talend ETL, Airflow orchestration, n8n automation and Power BI dashboards. The Angular 17 and Spring Boot app has role-based authentication for 4 decision-maker profiles, dedicated dashboard spaces and a predictive analytics engine.': 'Un pipeline de bout en bout avec ETL Talend, orchestration Airflow, automatisation n8n et tableaux de bord Power BI. L’application Angular 17 et Spring Boot gère l’authentification par rôles pour 4 profils de décideurs, des espaces dashboard dédiés et un moteur d’analyse prédictive.',
+    'ERP · Jan to Mar 2026': 'ERP · janv. à mars 2026',
+    'Odoo purchasing management': 'Odoo : gestion des achats',
+    'A "Purchase Request" model with an approval workflow (statuses, mandatory budget), access rights and an automated action. I extended the Contact module (related requests, Kanban view) and the Project module (a "Purchase Required" field with conditional display).': 'Un modèle « Demande d’Achat » avec workflow de validation (statuts, budget obligatoire), droits d’accès et action automatisée. J’ai étendu le module Contact (demandes associées, vue Kanban) et le module Projet (champ « Achat Requis » avec affichage conditionnel).',
+    'Machine learning · Oct to Nov 2025': 'Machine learning · oct. à nov. 2025',
+    'Heart disease risk prediction': 'Prédiction du risque de maladie cardiaque',
+    'An XGBoost model with hyperparameter optimization, evaluated on Accuracy and AUC, deployed in a Flask application that keeps a prediction history in SQLite.': 'Un modèle XGBoost avec optimisation des hyperparamètres, évalué par Accuracy et AUC, déployé dans une application Flask qui conserve un historique des prédictions dans SQLite.',
+    'Desktop app · Jan to May 2025': 'Application desktop · janv. à mai 2025',
+    'Event management application': 'Application de gestion d’événements',
+    'A desktop application on a relational database with CRUD operations, category management and image management.': 'Une application desktop sur base de données relationnelle avec opérations CRUD, gestion des catégories et gestion des images.',
+    'All repositories on GitHub →': 'Tous les dépôts sur GitHub →',
+    'Experience and education': 'Expérience et formation',
+    'Experience · newest first': 'Expérience · la plus récente en premier',
+    'Jul 2026 to Aug 2026': 'juil. 2026 à août 2026',
+    'Engineering Intern, Business Intelligence': 'Stagiaire ingénieur, Business Intelligence',
+    'National Sanitation Office (ONAS)': 'Office National de l’Assainissement (ONAS)',
+    'Built the BI solution for the Sahline plant, from requirements analysis to a daily automated pipeline. The full breakdown is in the case study above.': 'J’ai construit la solution de BI de la station de Sahline, de l’analyse des besoins à un pipeline automatisé chaque jour. Le détail complet est dans l’étude de cas ci-dessus.',
+    'Jul 2025 to Sep 2025': 'juil. 2025 à sept. 2025',
+    'Company Immersion Internship': 'Stage d’immersion en entreprise',
+    'Diagnosed and resolved fixed-network faults with the xDSL Tester JDSU and NetScan, and installed new lines.': 'Diagnostic et résolution des dérangements sur le réseau fixe avec le xDSL Tester JDSU et NetScan, et installation de nouvelles lignes.',
+    'Feb 2024 to May 2024': 'févr. 2024 à mai 2024',
+    "Final-Year Project (Bachelor's)": 'Projet de fin d’études (Licence)',
+    'Studied the electrical installation of SEBN-TN independently: installation plans, power balance calculations, equipment distribution diagram and single-line diagrams.': 'Étude en autonomie de l’installation électrique de SEBN-TN : plans des installations, bilans de puissance, diagramme de distribution des équipements et schémas unifilaires.',
+    'Education': 'Formation',
+    'Engineering Degree in Computer Science, Business Intelligence (ERP-BI)': 'Cycle d’ingénieur en Informatique, Business Intelligence (ERP-BI)',
+    'ESPRIT · Sept 2024 to present': 'ESPRIT · sept. 2024 à ce jour',
+    "Bachelor's Degree in Industrial Electrical Engineering": 'Licence en Électricité Industrielle',
+    'Higher Institute of Technological Studies of El Kef · Sept 2020 to June 2024': 'Institut Supérieur des Études Technologiques du Kef · sept. 2020 à juin 2024',
+    'Languages': 'Langues',
+    'Arabic': 'Arabe',
+    'Native': 'Langue maternelle',
+    'English': 'Anglais',
+    'French': 'Français',
+    'German': 'Allemand',
+    'Certificates': 'Certificats',
+    '6 earned in autumn 2026': '6 obtenus à l’automne 2026',
+    'DataCamp · November 2026': 'DataCamp · novembre 2026',
+    'Hedera · October 2026': 'Hedera · octobre 2026',
+    'BI and data': 'BI et data',
+    'ML and AI': 'ML et IA',
+    'Time series': 'Séries temporelles',
+    'Anomaly detection': 'Détection d’anomalies',
+    'Recommendation systems': 'Systèmes de recommandation',
+    'Development and automation': 'Développement et automatisation',
+    'Databases, tools and methods': 'Bases de données, outils et méthodes',
+    "Let's talk about your data, your platform or your PFE.": 'Parlons de vos données, de votre plateforme ou de votre PFE.',
+    'I am looking for a final-year internship in Data, Business Intelligence and Information Systems, or in software development, starting from January 2027. E-mail is the quickest way to reach me.': 'Je recherche un stage de fin d’études en Data, Business Intelligence et Systèmes d’information, ou en développement logiciel, à partir de janvier 2027. L’e-mail est le moyen le plus rapide de me joindre.',
+    'Phone': 'Téléphone',
+    'Open': 'Ouvrir',
+    'Nidhal Taboui · Tunis, Tunisia': 'Nidhal Taboui · Tunis, Tunisie',
+    'Updated December 2026': 'Mis à jour en décembre 2026'
+  };
 
-  /* Rotating headline word */
-  var rot = document.getElementById('rot');
-  var words = ['data pipelines', 'BI dashboards', 'REST APIs', 'CI/CD chains', 'ML models'];
-  var wi = 0;
-  if (!reduce) {
-    setInterval(function () {
-      if (document.hidden) return;
-      wi = (wi + 1) % words.length;
-      rot.textContent = words[wi];
-      rot.classList.remove('swap');
-      void rot.offsetWidth;
-      rot.classList.add('swap');
-    }, 2600);
+  /* Collect the static text nodes before any script-built content exists */
+  var nodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nd;
+  while ((nd = walker.nextNode())) {
+    var tag = nd.parentNode.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+    var tr = nd.nodeValue.trim();
+    if (Object.prototype.hasOwnProperty.call(FR, tr)) nodes.push({ n: nd, o: nd.nodeValue, k: tr });
   }
 
-  /* Hero spotlight follows the pointer */
-  var hero = document.getElementById('heroWrap');
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    var raf = 0;
-    hero.addEventListener('pointermove', function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        var r = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        raf = 0;
-      });
-    });
-  }
+  var UI = {
+    en: {
+      title: 'Nidhal Taboui, Data and BI Engineer',
+      desc: 'Portfolio of Nidhal Taboui, ERP-BI engineering student at ESPRIT building data pipelines, dashboards and the software around them. Open to a final-year internship (PFE).',
+      langLabel: 'Switch to French', themeLabel: 'Switch between light and dark theme', alt: 'Portrait of Nidhal Taboui in a suit and tie',
+      marquee: 'Tools I work with', chips: 'Filter projects by tool', stages: 'Pipeline stages',
+      all: 'All 8 projects shown.', used: function (l, n) { return l + ' is used in ' + n + (n === 1 ? ' project.' : ' projects.'); },
+      copy: 'Copy', copied: 'Copied', selected: 'Selected', failed: 'Failed',
+      stageOf: function (i, n, k) { return 'Stage ' + i + ' of ' + n + ' · ' + k; },
+      words: ['data pipelines', 'BI dashboards', 'REST APIs', 'CI/CD chains', 'ML models']
+    },
+    fr: {
+      title: 'Nidhal Taboui, ingénieur Data et BI',
+      desc: 'Portfolio de Nidhal Taboui, élève ingénieur ERP-BI à ESPRIT : pipelines de données, tableaux de bord et logiciels associés. Ouvert à un stage de fin d’études (PFE).',
+      langLabel: 'Passer en anglais', themeLabel: 'Basculer entre thème clair et sombre', alt: 'Portrait de Nidhal Taboui en costume cravate',
+      marquee: 'Outils que j’utilise', chips: 'Filtrer les projets par outil', stages: 'Étapes du pipeline',
+      all: 'Les 8 projets sont affichés.', used: function (l, n) { return l + ' est utilisé dans ' + n + (n === 1 ? ' projet.' : ' projets.'); },
+      copy: 'Copier', copied: 'Copié', selected: 'Sélectionné', failed: 'Échec',
+      stageOf: function (i, n, k) { return 'Étape ' + i + ' sur ' + n + ' · ' + k; },
+      words: ['des pipelines data', 'des dashboards BI', 'des API REST', 'des chaînes CI/CD', 'des modèles de ML']
+    }
+  };
+
+  var S = [
+    { en: { k: 'Source', t: '15 Excel files', s: '12 monthly, 3 annual', d: 'Twelve monthly and three annual reports from the Sahline wastewater treatment plant, each in a different format. I started with a requirements analysis using the GIMSI methodology.', tags: ['Excel', 'GIMSI'], log: '15 files found, 12 monthly and 3 annual' },
+      fr: { k: 'Source', t: '15 fichiers Excel', s: '12 mensuels, 3 annuels', d: 'Douze rapports mensuels et trois rapports annuels de la station d’épuration de Sahline, chacun dans un format différent. J’ai commencé par une analyse des besoins avec la méthodologie GIMSI.', tags: ['Excel', 'GIMSI'], log: '15 fichiers trouvés, 12 mensuels et 3 annuels' } },
+    { en: { k: 'Restructure', t: 'Python', s: 'pandas, openpyxl', d: 'The heterogeneous files are restructured into uniform tables with pandas and openpyxl.', tags: ['Python', 'pandas', 'openpyxl'], log: 'pandas and openpyxl, uniform tables' },
+      fr: { k: 'Restructuration', t: 'Python', s: 'pandas, openpyxl', d: 'Les fichiers hétérogènes sont restructurés en tables uniformes avec pandas et openpyxl.', tags: ['Python', 'pandas', 'openpyxl'], log: 'pandas et openpyxl, tables uniformes' } },
+    { en: { k: 'Stage', t: 'Talend Open Studio', s: 'ETL jobs', d: 'ETL jobs load the restructured data into a staging area before it reaches the warehouse.', tags: ['Talend Open Studio', 'ETL'], log: 'Talend jobs, staging area loaded' },
+      fr: { k: 'Staging', t: 'Talend Open Studio', s: 'Jobs ETL', d: 'Des jobs ETL chargent les données restructurées dans une zone de staging avant leur arrivée dans l’entrepôt.', tags: ['Talend Open Studio', 'ETL'], log: 'Jobs Talend, zone de staging chargée' } },
+    { en: { k: 'Warehouse', t: 'PostgreSQL', s: 'Constellation schema', d: 'A constellation schema with 5 fact tables and 3 dimensions, shared across the plant’s reporting domains.', tags: ['PostgreSQL', '5 fact tables', '3 dimensions'], log: 'PostgreSQL, 5 fact tables and 3 dimensions' },
+      fr: { k: 'Entrepôt', t: 'PostgreSQL', s: 'Schéma en constellation', d: 'Un schéma en constellation avec 5 tables de faits et 3 dimensions, partagé entre les domaines de reporting de la station.', tags: ['PostgreSQL', '5 tables de faits', '3 dimensions'], log: 'PostgreSQL, 5 tables de faits et 3 dimensions' } },
+    { en: { k: 'Serve', t: 'Power BI', s: '5 domains, DAX', d: 'Dashboards for operations, energy, sludge, water quality and equipment, built with DAX measures. A monitoring website adds forecasts and anomaly detection.', tags: ['Power BI', 'DAX', 'Anomaly detection'], log: 'Power BI, 5 domains with DAX measures' },
+      fr: { k: 'Restitution', t: 'Power BI', s: '5 domaines, DAX', d: 'Des tableaux de bord pour l’exploitation, l’énergie, les boues, la qualité de l’eau et les équipements, construits avec des mesures DAX. Un site de supervision ajoute des prévisions et la détection d’anomalies.', tags: ['Power BI', 'DAX', 'Détection d’anomalies'], log: 'Power BI, 5 domaines avec mesures DAX' } },
+    { en: { k: 'Automate', t: 'n8n', s: 'Daily run, alerts', d: 'The whole pipeline runs every day with n8n. It sends e-mail alerts and keeps logs, so nobody has to start it by hand.', tags: ['n8n', 'Daily run', 'E-mail alerts', 'Logging'], log: 'n8n, daily run, e-mail alerts, logging' },
+      fr: { k: 'Automatisation', t: 'n8n', s: 'Exécution quotidienne, alertes', d: 'Tout le pipeline s’exécute chaque jour avec n8n. Il envoie des alertes par e-mail et conserve des journaux, sans lancement manuel.', tags: ['n8n', 'Exécution quotidienne', 'Alertes e-mail', 'Journalisation'], log: 'n8n, exécution quotidienne, alertes e-mail, journalisation' } }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var rot = $('rot'), stagesEl = $('stages'), logEl = $('log'), fill = $('fill');
+  var dK = $('dK'), dT = $('dT'), dD = $('dD'), dTags = $('dTags');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var statusEl = $('chipStatus');
+  var btns = [], lines = [];
 
   /* Pipeline case study */
-  var stages = [
-    { k: 'Source', t: '15 Excel files', s: '12 monthly, 3 annual', d: 'Twelve monthly and three annual reports from the Sahline wastewater treatment plant, each in a different format. I started with a requirements analysis using the GIMSI methodology.', tags: ['Excel', 'GIMSI'], log: '15 files found, 12 monthly and 3 annual' },
-    { k: 'Restructure', t: 'Python', s: 'pandas, openpyxl', d: 'The heterogeneous files are restructured into uniform tables with pandas and openpyxl.', tags: ['Python', 'pandas', 'openpyxl'], log: 'pandas and openpyxl, uniform tables' },
-    { k: 'Stage', t: 'Talend Open Studio', s: 'ETL jobs', d: 'ETL jobs load the restructured data into a staging area before it reaches the warehouse.', tags: ['Talend Open Studio', 'ETL'], log: 'Talend jobs, staging area loaded' },
-    { k: 'Warehouse', t: 'PostgreSQL', s: 'Constellation schema', d: 'A constellation schema with 5 fact tables and 3 dimensions, shared across the plant’s reporting domains.', tags: ['PostgreSQL', '5 fact tables', '3 dimensions'], log: 'PostgreSQL, 5 fact tables and 3 dimensions' },
-    { k: 'Serve', t: 'Power BI', s: '5 domains, DAX', d: 'Dashboards for operations, energy, sludge, water quality and equipment, built with DAX measures. A monitoring website adds forecasts and anomaly detection.', tags: ['Power BI', 'DAX', 'Anomaly detection'], log: 'Power BI, 5 domains with DAX measures' },
-    { k: 'Automate', t: 'n8n', s: 'Daily run, alerts', d: 'The whole pipeline runs every day with n8n. It sends e-mail alerts and keeps logs, so nobody has to start it by hand.', tags: ['n8n', 'Daily run', 'E-mail alerts', 'Logging'], log: 'n8n, daily run, e-mail alerts, logging' }
-  ];
-  var stagesEl = document.getElementById('stages');
-  var logEl = document.getElementById('log');
-  var fill = document.getElementById('fill');
-  var dK = document.getElementById('dK'), dT = document.getElementById('dT'), dD = document.getElementById('dD'), dTags = document.getElementById('dTags');
-  var btns = [], lines = [], timer = null;
-
-  stages.forEach(function (s, i) {
-    var li = document.createElement('li');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'stage';
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="n">0' + (i + 1) + '</span><span class="k">' + s.k + '</span><span class="s">' + s.s + '</span>';
-    b.addEventListener('click', function () { stop(); select(i); });
-    li.appendChild(b);
-    stagesEl.appendChild(li);
-    btns.push(b);
-
-    var l = document.createElement('li');
-    l.innerHTML = '<b>0' + (i + 1) + '</b><span>' + s.log + '</span>';
-    logEl.appendChild(l);
-    lines.push(l);
-  });
-
+  function build() {
+    stagesEl.innerHTML = ''; logEl.innerHTML = ''; btns = []; lines = [];
+    S.forEach(function (st, i) {
+      var s = st[lang];
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'stage'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="n">0' + (i + 1) + '</span><span class="k">' + s.k + '</span><span class="s">' + s.s + '</span>';
+      b.addEventListener('click', function () { stop(); select(i); });
+      li.appendChild(b); stagesEl.appendChild(li); btns.push(b);
+      var l = document.createElement('li');
+      l.innerHTML = '<b>0' + (i + 1) + '</b><span>' + s.log + '</span>';
+      logEl.appendChild(l); lines.push(l);
+    });
+    select(cur);
+  }
   function select(i) {
-    var s = stages[i];
+    cur = i;
+    var s = S[i][lang];
     btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
     lines.forEach(function (l, j) { l.classList.toggle('on', j === i); });
-    fill.style.width = ((i + 1) / stages.length * 100) + '%';
-    dK.textContent = 'Stage ' + (i + 1) + ' of ' + stages.length + ' · ' + s.k;
+    fill.style.width = ((i + 1) / S.length * 100) + '%';
+    dK.textContent = UI[lang].stageOf(i + 1, S.length, s.k);
     dT.textContent = s.t;
     dD.textContent = s.d;
     dTags.innerHTML = '';
     s.tags.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; dTags.appendChild(li); });
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } lines.forEach(function (l) { l.classList.remove('pending'); }); }
-  document.getElementById('replay').addEventListener('click', function () {
+  $('replay').addEventListener('click', function () {
     stop();
     lines.forEach(function (l) { l.classList.add('pending'); l.classList.remove('on'); });
     var i = 0;
     select(0); lines[0].classList.remove('pending');
     timer = setInterval(function () {
       i++;
-      if (i >= stages.length) { stop(); select(stages.length - 1); return; }
+      if (i >= S.length) { stop(); select(S.length - 1); return; }
       select(i); lines[i].classList.remove('pending');
     }, 1100);
   });
-  select(0);
 
   /* Tool filter over the projects */
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var status = document.getElementById('chipStatus');
-  var active = null;
   chips.forEach(function (c) {
     var key = c.getAttribute('data-key');
     var n = cards.filter(function (card) { return card.getAttribute('data-tools').split(' ').indexOf(key) > -1; }).length;
@@ -712,9 +821,9 @@ section[id] { scroll-margin-top: 4.5rem; }
       card.classList.toggle('is-dim', !!key && !hit);
       Array.prototype.forEach.call(card.querySelectorAll('[data-tool]'), function (t) { t.classList.toggle('is-on', !!key && t.getAttribute('data-tool') === key); });
     });
-    if (!key) { status.textContent = 'All ' + cards.length + ' projects shown.'; return; }
+    if (!key) { statusEl.textContent = UI[lang].all; return; }
     var label = chips.filter(function (c) { return c.getAttribute('data-key') === key; })[0].firstChild.textContent;
-    status.textContent = label + ' is used in ' + hits + (hits === 1 ? ' project.' : ' projects.');
+    statusEl.textContent = UI[lang].used(label, hits);
   }
   chips.forEach(function (c) {
     var key = c.getAttribute('data-key');
@@ -728,21 +837,85 @@ section[id] { scroll-margin-top: 4.5rem; }
   });
 
   /* Copy buttons */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    var timer2;
-    function say(msg) { btn.textContent = msg; clearTimeout(timer2); timer2 = setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
+  copyBtns.forEach(function (btn) {
+    var t2;
+    function say(key) { btn.textContent = UI[lang][key]; clearTimeout(t2); t2 = setTimeout(function () { btn.textContent = UI[lang].copy; }, 1800); }
     function selectText() {
-      var el = document.getElementById(btn.getAttribute('data-target'));
-      if (!el) { say('Failed'); return; }
+      var el = $(btn.getAttribute('data-target'));
+      if (!el) { say('failed'); return; }
       var range = document.createRange(); range.selectNodeContents(el);
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      say('Selected');
+      say('selected');
     }
     btn.addEventListener('click', function () {
-      try { navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () { say('Copied'); }, selectText); }
+      try { navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () { say('copied'); }, selectText); }
       catch (e) { selectText(); }
     });
   });
+
+  /* Language */
+  function setLang(l) {
+    lang = l;
+    root.setAttribute('lang', l);
+    nodes.forEach(function (x) { x.n.nodeValue = l === 'fr' ? x.o.replace(x.k, function () { return FR[x.k]; }) : x.o; });
+    var u = UI[l];
+    document.title = u.title;
+    var meta = document.querySelector('meta[name="description"]'); if (meta) meta.setAttribute('content', u.desc);
+    var lb = $('lang'); lb.setAttribute('aria-label', u.langLabel);
+    Array.prototype.forEach.call(lb.querySelectorAll('span'), function (s) { s.classList.toggle('on', s.getAttribute('data-l') === l); });
+    $('theme').setAttribute('aria-label', u.themeLabel);
+    document.querySelector('.arch img').setAttribute('alt', u.alt);
+    document.querySelector('.marquee').setAttribute('aria-label', u.marquee);
+    $('chips').setAttribute('aria-label', u.chips);
+    stagesEl.setAttribute('aria-label', u.stages);
+    $('cv-en').hidden = l === 'fr';
+    $('cv-fr').hidden = l !== 'fr';
+    copyBtns.forEach(function (b) { b.textContent = u.copy; });
+    rot.textContent = u.words[wi % u.words.length];
+    stop(); build(); apply(active);
+    try { localStorage.setItem('nt-lang', l); } catch (e) {}
+  }
+  $('lang').addEventListener('click', function () { setLang(lang === 'fr' ? 'en' : 'fr'); });
+
+  /* Theme toggle */
+  $('theme').addEventListener('click', function () {
+    var cu = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cu === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nt-theme', next); } catch (e) {}
+  });
+
+  /* Rotating headline word */
+  if (!reduce) {
+    setInterval(function () {
+      if (document.hidden) return;
+      var w = UI[lang].words;
+      wi = (wi + 1) % w.length;
+      rot.textContent = w[wi];
+      rot.classList.remove('swap'); void rot.offsetWidth; rot.classList.add('swap');
+    }, 2600);
+  }
+
+  /* Hero spotlight follows the pointer */
+  var hero = $('heroWrap');
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    var raf = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        raf = 0;
+      });
+    });
+  }
+
+  /* Start: saved choice, else the browser language */
+  var start = 'en';
+  try { var saved = localStorage.getItem('nt-lang'); if (saved === 'fr' || saved === 'en') start = saved; else if (/^fr/i.test(navigator.language || '')) start = 'fr'; } catch (e) { if (/^fr/i.test(navigator.language || '')) start = 'fr'; }
+  setLang(start);
 })();
 </script>
 </body>
